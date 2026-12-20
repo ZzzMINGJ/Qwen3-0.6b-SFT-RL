@@ -4,7 +4,7 @@ import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--model_path", type=str, default="Qwen/Qwen3-0.6B-Base")
+parser.add_argument("--model_path", type=str, default="./models/Qwen3-0.6B-Base")
 parser.add_argument("--sft_model_path", type=str, default="./output/qwen3-0.6b-sft")
 args = parser.parse_args()
 
