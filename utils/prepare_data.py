@@ -137,7 +137,9 @@ def main():
     if args.task == "sft":
         prepare_sft(args.dataset or "shibing624/alpaca-zh", args.output_dir, max_samples, args.eval_size)
     elif args.task == "dpo":
-        prepare_dpo(args.dataset or "llamafactory/DPO-En-Zh-20k", args.subset, args.output_dir, max_samples, args.eval_size)
+        ds_name = args.dataset or "llamafactory/DPO-En-Zh-20k"
+        subset = args.subset if args.subset is not None else ("zh" if ds_name == "llamafactory/DPO-En-Zh-20k" else None)
+        prepare_dpo(ds_name, subset, args.output_dir, max_samples, args.eval_size)
     elif args.task == "grpo":
         default_ds = "meta-math/GSM8K_zh"
         ds_name = args.dataset or default_ds
