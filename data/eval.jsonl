@@ -1,10 +1,10 @@
-{"prompt":"什么是 RoI Pooling 和 RoI Align？它们有什么区别？","completion":"RoI Pooling 和 RoI Align 都是用于将不同大小的候选区域映射到固定尺寸特征图的操作。RoI Pooling 通过量化取整会产生空间对齐误差，而 RoI Align 采用双线性插值避免了量化损失，显著提升了定位和分割精度。"}
-{"prompt":"什么是精确率（Precision）和召回率（Recall）？","completion":"精确率表示模型预测为正样本的结果中实际为正样本的比例，衡量预测的准确程度；召回率表示所有真实正样本中被模型成功检出的比例，衡量检全程度。"}
-{"prompt":"什么是感受野（Receptive Field）？","completion":"感受野是指神经网络某一层特征图上的单个像素点所对应的原始输入图像区域的大小。感受野越大，该特征点能够捕获的上下文空间范围就越广。"}
-{"prompt":"深度学习中的激活函数有什么作用？常见的有哪些？","completion":"激活函数为神经网络引入非线性变换，使网络能够拟合复杂的非线性映射关系。常见的激活函数包括 ReLU、GELU、SiLU（Swish）和 Sigmoid 等。"}
-{"prompt":"什么是反向传播（Backpropagation）？","completion":"反向传播是训练神经网络的核心算法，它利用微积分中的链式法则，从损失函数出发逐层向后计算每个参数对应的梯度，以便优化器据此更新权重。"}
-{"prompt":"Transformer 中的前馈网络（FFN）起什么作用？","completion":"Transformer 中的前馈网络对序列中的每个位置独立进行两层线性变换和非线性激活，用于增强每个 token 的特征表达能力，并与注意力层互补。"}
-{"prompt":"什么是 Softmax 函数？它在分类任务中有什么作用？","completion":"Softmax 函数能够将一组任意实数向量归一化为和为 1 的非负概率分布，在多分类任务中常用于将模型输出的 logits 转换为各个类别的预测概率。"}
-{"prompt":"什么是光流（Optical Flow）？","completion":"光流用于描述视频相邻两帧之间图像像素点的表观运动场，能够反映物体和相机在二维图像平面上的运动速度与方向，常用于视频理解与目标跟踪。"}
-{"prompt":"什么是深度估计（Depth Estimation）？","completion":"深度估计是根据单目或多目图像预测场景中每个像素到相机距离的任务，能够为三维重建、增强现实和自动驾驶等应用提供空间几何信息。"}
-{"prompt":"自动驾驶中的轨迹预测（Trajectory Prediction）任务是什么？","completion":"轨迹预测是根据周围交通参与者（如车辆、行人）的历史运动状态和道路拓扑环境，预测其未来一段时间内的可能运动轨迹，为自车决策规划提供依据。"}
+{"messages": [{"role": "user", "content": "什么是 RoI Pooling 和 RoI Align？它们有什么区别？"}, {"role": "assistant", "content": "RoI Pooling 和 RoI Align 都是用于将不同大小的候选区域映射到固定尺寸特征图的操作。RoI Pooling 通过量化取整会产生空间对齐误差，而 RoI Align 采用双线性插值避免了量化损失，显著提升了定位和分割精度。"}]}
+{"messages": [{"role": "user", "content": "什么是精确率（Precision）和召回率（Recall）？"}, {"role": "assistant", "content": "精确率表示模型预测为正样本的结果中实际为正样本的比例，衡量预测的准确程度；召回率表示所有真实正样本中被模型成功检出的比例，衡量检全程度。"}]}
+{"messages": [{"role": "user", "content": "什么是感受野（Receptive Field）？"}, {"role": "assistant", "content": "感受野是指神经网络某一层特征图上的单个像素点所对应的原始输入图像区域的大小。感受野越大，该特征点能够捕获的上下文空间范围就越广。"}]}
+{"messages": [{"role": "user", "content": "深度学习中的激活函数有什么作用？常见的有哪些？"}, {"role": "assistant", "content": "激活函数为神经网络引入非线性变换，使网络能够拟合复杂的非线性映射关系。常见的激活函数包括 ReLU、GELU、SiLU（Swish）和 Sigmoid 等。"}]}
+{"messages": [{"role": "user", "content": "什么是反向传播（Backpropagation）？"}, {"role": "assistant", "content": "反向传播是训练神经网络的核心算法，它利用微积分中的链式法则，从损失函数出发逐层向后计算每个参数对应的梯度，以便优化器据此更新权重。"}]}
+{"messages": [{"role": "user", "content": "Transformer 中的前馈网络（FFN）起什么作用？"}, {"role": "assistant", "content": "Transformer 中的前馈网络对序列中的每个位置独立进行两层线性变换和非线性激活，用于增强每个 token 的特征表达能力，并与注意力层互补。"}]}
+{"messages": [{"role": "user", "content": "什么是 Softmax 函数？它在分类任务中有什么作用？"}, {"role": "assistant", "content": "Softmax 函数能够将一组任意实数向量归一化为和为 1 的非负概率分布，在多分类任务中常用于将模型输出的 logits 转换为各个类别的预测概率。"}]}
+{"messages": [{"role": "user", "content": "什么是光流（Optical Flow）？"}, {"role": "assistant", "content": "光流用于描述视频相邻两帧之间图像像素点的表观运动场，能够反映物体和相机在二维图像平面上的运动速度与方向，常用于视频理解与目标跟踪。"}]}
+{"messages": [{"role": "user", "content": "什么是深度估计（Depth Estimation）？"}, {"role": "assistant", "content": "深度估计是根据单目或多目图像预测场景中每个像素到相机距离的任务，能够为三维重建、增强现实和自动驾驶等应用提供空间几何信息。"}]}
+{"messages": [{"role": "user", "content": "自动驾驶中的轨迹预测（Trajectory Prediction）任务是什么？"}, {"role": "assistant", "content": "轨迹预测是根据周围交通参与者（如车辆、行人）的历史运动状态和道路拓扑环境，预测其未来一段时间内的可能运动轨迹，为自车决策规划提供依据。"}]}

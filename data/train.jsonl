@@ -1,50 +1,50 @@
-{"prompt":"什么是目标检测？","completion":"目标检测是计算机视觉中的一项任务，目的是识别图像中的目标类别，并预测每个目标对应的边界框。"}
-{"prompt":"YOLO 属于哪一类目标检测算法？","completion":"YOLO 属于单阶段目标检测算法。它通过一次网络前向传播同时预测目标类别和边界框，因此具有较好的推理速度。"}
-{"prompt":"什么是 IoU？","completion":"IoU 是 Intersection over Union 的缩写，用于衡量两个边界框的重叠程度，计算方式为交集面积除以并集面积。"}
-{"prompt":"Transformer 中的 Self-Attention 有什么作用？","completion":"Self-Attention 用于计算序列中不同位置之间的关联程度，使模型能够根据上下文信息动态聚合其他位置的特征。"}
-{"prompt":"什么是 BEV？","completion":"BEV 是 Bird's Eye View 的缩写，即鸟瞰视角。在自动驾驶中，BEV 表示将周围环境统一映射到俯视空间，便于融合多摄像头或其他传感器的信息。"}
-{"prompt":"什么是 NMS（非极大值抑制）？","completion":"NMS 是目标检测中常用的后处理方法，用于在多个重叠的候选边界框中保留置信度最高的结果，并抑制与其 IoU 超过阈值的冗余框。"}
-{"prompt":"什么是 mAP？","completion":"mAP 是 mean Average Precision 的缩写，是目标检测中最核心的评估指标，表示所有类别的平均精度（AP）的均值，用于综合衡量模型的检测准确率与召回率。"}
-{"prompt":"单阶段目标检测算法和两阶段目标检测算法有什么区别？","completion":"两阶段算法（如 Faster R-CNN）先生成候选区域再进行分类和回归，通常精度较高；单阶段算法（如 YOLO、SSD）直接从特征图预测类别和边界框，推理速度更快。"}
-{"prompt":"什么是 FPN（特征金字塔网络）？","completion":"FPN 是一种多尺度特征融合结构，通过自顶向下的路径和横向连接，将高层强语义特征与底层高分辨率特征融合，从而显著提升多尺度尤其是小目标的检测效果。"}
-{"prompt":"Anchor Box 在目标检测中起什么作用？","completion":"Anchor Box 是预先设定的一组不同尺度和长宽比的参考框，模型只需预测目标相对于这些参考框的偏移量，从而降低边界框回归的难度。"}
-{"prompt":"Anchor-Free 目标检测方法有什么特点？","completion":"Anchor-Free 方法不依赖预设的锚框，而是直接预测目标的中心点、关键点或到四条边的距离，减少了超参数调优成本并简化了标签分配过程。"}
-{"prompt":"什么是 Focal Loss？","completion":"Focal Loss 是在交叉熵损失基础上引入调制因子的损失函数，通过降低易分类样本的权重，使模型在训练时更加关注难分类样本，常用于缓解单阶段检测中的正负样本不平衡问题。"}
-{"prompt":"DETR 与传统目标检测算法相比有什么不同？","completion":"DETR 将目标检测建模为集合预测问题，结合 Transformer 编码器-解码器结构与二分图匹配损失，省去了 Anchor 和 NMS 等手工设计的组件，实现了端到端检测。"}
-{"prompt":"语义分割和实例分割有什么区别？","completion":"语义分割对图像中的每个像素分配类别标签，但不区分同类中的不同个体；实例分割则既要识别每个像素的类别，又要区分同一类别下的不同目标实例。"}
-{"prompt":"什么是全景分割？","completion":"全景分割统一了语义分割和实例分割，既对可数的目标实例（如车辆、行人）进行个体区分，也对不可数的背景区域（如道路、天空）进行像素级分类。"}
-{"prompt":"什么是多目标跟踪（MOT）？","completion":"多目标跟踪是在视频序列中持续检测多个目标并为其分配唯一身份 ID 的任务，要求模型在目标遮挡或移动过程中保持身份的一致性。"}
-{"prompt":"图像分类和目标检测的主要区别是什么？","completion":"图像分类只需要判断整张图像属于哪个类别，而目标检测不仅要识别图像中存在哪些类别的目标，还需要精确定位每个目标的边界框位置。"}
-{"prompt":"什么是数据增强？在目标检测中常见的方法有哪些？","completion":"数据增强是通过对训练样本进行变换来扩充数据多样性、提升模型泛化能力的技术。在目标检测中常见的方法包括随机裁剪、水平翻转、色彩抖动、Mosaic 和 MixUp 等。"}
-{"prompt":"GIoU 和 CIoU 相比传统 IoU 解决了什么问题？","completion":"当两个边界框不相交时，传统 IoU 为 0 且无法提供梯度；GIoU 引入最小外接框解决了无重叠时的梯度问题，而 CIoU 进一步考虑了中心点距离和长宽比一致性，使回归更准确。"}
-{"prompt":"卷积神经网络（CNN）中的卷积层有什么作用？","completion":"卷积层通过滑动卷积核在输入特征图上进行局部加权求和，能够自动提取图像的局部空间特征（如边缘、纹理和语义部件），并具有参数共享和平移不变性。"}
-{"prompt":"池化层（Pooling）在 CNN 中的作用是什么？","completion":"池化层用于对特征图进行下采样，能够降低空间分辨率和计算量，扩大后续网络层的感受野，并增强特征对微小平移的鲁棒性。"}
-{"prompt":"ResNet 中的残差连接解决了什么问题？","completion":"残差连接通过将输入直接跨层加到输出上，使网络学习残差映射，有效缓解了深层神经网络中的梯度消失和网络退化问题，使训练极深网络成为可能。"}
-{"prompt":"什么是 Batch Normalization？","completion":"Batch Normalization 在训练时对每个小批量（mini-batch）的特征按通道进行均值和方差归一化，并引入可学习的缩放与偏移参数，从而加速收敛并稳定训练过程。"}
-{"prompt":"Layer Normalization 和 Batch Normalization 有什么区别？","completion":"Batch Normalization 在批次维度上对每个特征通道做归一化，依赖 batch size；Layer Normalization 是在单个样本的所有特征维度上做归一化，不受 batch size 影响，更适合 Transformer 等序列模型。"}
-{"prompt":"什么是 Dropout？它的作用是什么？","completion":"Dropout 是一种正则化技术，在训练过程中以一定概率随机将部分神经元的输出置零，从而减少神经元之间的共适应关系，有效防止模型过拟合。"}
-{"prompt":"什么是梯度消失和梯度爆炸？","completion":"在深层网络反向传播中，梯度经多层链式求导连续相乘后，若数值趋近于零则导致浅层参数难以更新（梯度消失），若数值急剧增大则导致训练不稳定甚至溢出（梯度爆炸）。"}
-{"prompt":"深度学习中的过拟合是什么？如何缓解？","completion":"过拟合是指模型在训练集上表现很好，但在未见过的测试集上泛化能力较差。常见缓解方法包括增加训练数据、使用数据增强、引入 Dropout 或权重衰减以及早停（Early Stopping）。"}
-{"prompt":"什么是学习率预热（Warmup）？","completion":"学习率预热是指在训练初期使用较小的学习率并逐步线性或平滑增大到目标值，有助于避免模型在参数随机初始化阶段因梯度过大而导致训练震荡或发散。"}
-{"prompt":"AdamW 优化器相比 Adam 做了什么改进？","completion":"AdamW 将权重衰减（Weight Decay）从自适应梯度更新中解耦出来，直接作用于模型参数，避免了 L2 正则化在 Adam 自适应学习率下失效的问题，提升了泛化性能。"}
-{"prompt":"什么是迁移学习？","completion":"迁移学习是指将在大规模源任务（如 ImageNet）上预训练好的模型参数或特征表示迁移到目标任务中继续微调，从而在目标数据量有限时显著提升效果并加快收敛。"}
-{"prompt":"什么是知识蒸馏？","completion":"知识蒸馏是一种模型压缩方法，通过让参数量较小的学生模型学习参数量较大的教师模型的输出分布或中间特征，从而在保持较低计算开销的同时获得接近教师模型的性能。"}
-{"prompt":"模型量化有什么作用？","completion":"模型量化将神经网络中的高精度浮点数（如 FP32）转换为低比特表示（如 FP16、INT8），能够显著减少模型存储空间、降低显存占用并加快推理速度。"}
-{"prompt":"什么是模型剪枝？","completion":"模型剪枝是通过移除神经网络中冗余或不重要的权重、通道或层来缩减模型规模的技术，旨在降低计算量与存储需求的同时尽量保持模型精度。"}
-{"prompt":"Transformer 中的 Multi-Head Attention 有什么作用？","completion":"Multi-Head Attention 将输入投影到多个不同的子空间并行计算注意力，使模型能够同时从不同表示子空间捕获多种语义和位置关系，增强特征表达能力。"}
-{"prompt":"为什么 Transformer 需要位置编码（Positional Encoding）？","completion":"Self-Attention 本身对输入序列的顺序不敏感，无法区分词元的先后位置，因此需要引入位置编码向模型注入序列中的绝对或相对位置信息。"}
-{"prompt":"什么是 ViT（Vision Transformer）？","completion":"ViT 是将纯 Transformer 架构应用于图像任务的方法。它将输入图像切分为固定大小的图像块（Patch），经线性映射并加上位置编码后作为序列输入 Transformer 编码器进行特征提取。"}
-{"prompt":"Transformer 中的 Cross-Attention 通常用在什么场景？","completion":"Cross-Attention 的 Query 来自一个序列，而 Key 和 Value 来自另一个序列，常用于编码器-解码器交互、多模态对齐以及 DETR 中目标查询与图像特征的交互等场景。"}
-{"prompt":"什么是 CLIP 模型？","completion":"CLIP 是一种视觉-语言多模态预训练模型，通过在海量图文对上进行对比学习，将图像和文本映射到同一语义向量空间，从而具备强大的零样本图像分类与跨模态检索能力。"}
-{"prompt":"什么是微调（Fine-tuning）？","completion":"微调是在已有预训练模型的基础上，使用特定下游任务的数据集继续训练模型参数的过程，使通用预训练模型能够适配具体业务场景的需求。"}
-{"prompt":"LoRA 的核心思想是什么？","completion":"LoRA（Low-Rank Adaptation）通过冻结预训练模型的原始权重，并在线性层旁引入可训练的低秩分解矩阵来近似权重更新，从而大幅减少微调时的显存占用和可训练参数量。"}
-{"prompt":"什么是 SFT（监督微调）？","completion":"SFT 是 Supervised Fine-Tuning 的缩写，指使用人工标注或高质量构造的指令-回复样本对大语言模型进行有监督训练，使模型学会遵循人类指令并按预期格式输出。"}
-{"prompt":"自动驾驶中的点云数据是什么？","completion":"点云数据通常由激光雷达（LiDAR）采集，是三维空间中大量离散点的集合，每个点包含三维坐标（x, y, z）及反射强度等信息，能够精确反映周围环境的几何结构。"}
-{"prompt":"什么是 3D 目标检测？","completion":"3D 目标检测是在三维空间中识别目标类别并预测其三维边界框（包含中心坐标、长宽高及朝向角）的任务，是自动驾驶感知系统的核心能力之一。"}
-{"prompt":"自动驾驶中为什么要进行多传感器融合？","completion":"不同传感器各有优缺点，例如摄像头语义信息丰富但缺乏精确深度，激光雷达测距精准但受恶劣天气影响。多传感器融合能够实现优势互补，提升感知系统的准确性和鲁棒性。"}
-{"prompt":"什么是占用网络（Occupancy Network）？","completion":"占用网络将自动驾驶车辆周围的三维空间划分为体素网格，并预测每个体素的占用状态和语义类别，能够有效感知不规则障碍物和长尾未知物体。"}
-{"prompt":"什么是 SLAM？","completion":"SLAM 是 Simultaneous Localization and Mapping 的缩写，即同步定位与建图，指移动机器人或自动驾驶车辆在未知环境中运动时，实时估计自身位姿并构建环境地图的技术。"}
-{"prompt":"自动驾驶中的车道线检测主要解决什么问题？","completion":"车道线检测用于从车载传感器数据中识别道路上的车道边界线位置与拓扑结构，为车辆的车道保持、变道规划和局部定位提供关键参考信息。"}
-{"prompt":"什么是端到端自动驾驶？","completion":"端到端自动驾驶是指使用统一的神经网络直接将原始传感器输入映射为车辆的规划轨迹或控制指令，减少传统模块化方案中的信息损失和人工规则耦合。"}
-{"prompt":"什么是混合精度训练（Mixed Precision Training）？","completion":"混合精度训练在训练过程中同时使用半精度（如 FP16/BF16）和单精度（FP32）浮点数进行计算与参数存储，既能显著降低显存占用并加快训练速度，又能保持模型收敛精度。"}
-{"prompt":"深度学习中的损失函数（Loss Function）起什么作用？","completion":"损失函数用于量化模型预测结果与真实标签之间的差异，是训练过程中反向传播计算梯度和指导模型参数优化的核心依据。"}
+{"messages": [{"role": "user", "content": "什么是目标检测？"}, {"role": "assistant", "content": "目标检测是计算机视觉中的一项任务，目的是识别图像中的目标类别，并预测每个目标对应的边界框。"}]}
+{"messages": [{"role": "user", "content": "YOLO 属于哪一类目标检测算法？"}, {"role": "assistant", "content": "YOLO 属于单阶段目标检测算法。它通过一次网络前向传播同时预测目标类别和边界框，因此具有较好的推理速度。"}]}
+{"messages": [{"role": "user", "content": "什么是 IoU？"}, {"role": "assistant", "content": "IoU 是 Intersection over Union 的缩写，用于衡量两个边界框的重叠程度，计算方式为交集面积除以并集面积。"}]}
+{"messages": [{"role": "user", "content": "Transformer 中的 Self-Attention 有什么作用？"}, {"role": "assistant", "content": "Self-Attention 用于计算序列中不同位置之间的关联程度，使模型能够根据上下文信息动态聚合其他位置的特征。"}]}
+{"messages": [{"role": "user", "content": "什么是 BEV？"}, {"role": "assistant", "content": "BEV 是 Bird's Eye View 的缩写，即鸟瞰视角。在自动驾驶中，BEV 表示将周围环境统一映射到俯视空间，便于融合多摄像头或其他传感器的信息。"}]}
+{"messages": [{"role": "user", "content": "什么是 NMS（非极大值抑制）？"}, {"role": "assistant", "content": "NMS 是目标检测中常用的后处理方法，用于在多个重叠的候选边界框中保留置信度最高的结果，并抑制与其 IoU 超过阈值的冗余框。"}]}
+{"messages": [{"role": "user", "content": "什么是 mAP？"}, {"role": "assistant", "content": "mAP 是 mean Average Precision 的缩写，是目标检测中最核心的评估指标，表示所有类别的平均精度（AP）的均值，用于综合衡量模型的检测准确率与召回率。"}]}
+{"messages": [{"role": "user", "content": "单阶段目标检测算法和两阶段目标检测算法有什么区别？"}, {"role": "assistant", "content": "两阶段算法（如 Faster R-CNN）先生成候选区域再进行分类和回归，通常精度较高；单阶段算法（如 YOLO、SSD）直接从特征图预测类别和边界框，推理速度更快。"}]}
+{"messages": [{"role": "user", "content": "什么是 FPN（特征金字塔网络）？"}, {"role": "assistant", "content": "FPN 是一种多尺度特征融合结构，通过自顶向下的路径和横向连接，将高层强语义特征与底层高分辨率特征融合，从而显著提升多尺度尤其是小目标的检测效果。"}]}
+{"messages": [{"role": "user", "content": "Anchor Box 在目标检测中起什么作用？"}, {"role": "assistant", "content": "Anchor Box 是预先设定的一组不同尺度和长宽比的参考框，模型只需预测目标相对于这些参考框的偏移量，从而降低边界框回归的难度。"}]}
+{"messages": [{"role": "user", "content": "Anchor-Free 目标检测方法有什么特点？"}, {"role": "assistant", "content": "Anchor-Free 方法不依赖预设的锚框，而是直接预测目标的中心点、关键点或到四条边的距离，减少了超参数调优成本并简化了标签分配过程。"}]}
+{"messages": [{"role": "user", "content": "什么是 Focal Loss？"}, {"role": "assistant", "content": "Focal Loss 是在交叉熵损失基础上引入调制因子的损失函数，通过降低易分类样本的权重，使模型在训练时更加关注难分类样本，常用于缓解单阶段检测中的正负样本不平衡问题。"}]}
+{"messages": [{"role": "user", "content": "DETR 与传统目标检测算法相比有什么不同？"}, {"role": "assistant", "content": "DETR 将目标检测建模为集合预测问题，结合 Transformer 编码器-解码器结构与二分图匹配损失，省去了 Anchor 和 NMS 等手工设计的组件，实现了端到端检测。"}]}
+{"messages": [{"role": "user", "content": "语义分割和实例分割有什么区别？"}, {"role": "assistant", "content": "语义分割对图像中的每个像素分配类别标签，但不区分同类中的不同个体；实例分割则既要识别每个像素的类别，又要区分同一类别下的不同目标实例。"}]}
+{"messages": [{"role": "user", "content": "什么是全景分割？"}, {"role": "assistant", "content": "全景分割统一了语义分割和实例分割，既对可数的目标实例（如车辆、行人）进行个体区分，也对不可数的背景区域（如道路、天空）进行像素级分类。"}]}
+{"messages": [{"role": "user", "content": "什么是多目标跟踪（MOT）？"}, {"role": "assistant", "content": "多目标跟踪是在视频序列中持续检测多个目标并为其分配唯一身份 ID 的任务，要求模型在目标遮挡或移动过程中保持身份的一致性。"}]}
+{"messages": [{"role": "user", "content": "图像分类和目标检测的主要区别是什么？"}, {"role": "assistant", "content": "图像分类只需要判断整张图像属于哪个类别，而目标检测不仅要识别图像中存在哪些类别的目标，还需要精确定位每个目标的边界框位置。"}]}
+{"messages": [{"role": "user", "content": "什么是数据增强？在目标检测中常见的方法有哪些？"}, {"role": "assistant", "content": "数据增强是通过对训练样本进行变换来扩充数据多样性、提升模型泛化能力的技术。在目标检测中常见的方法包括随机裁剪、水平翻转、色彩抖动、Mosaic 和 MixUp 等。"}]}
+{"messages": [{"role": "user", "content": "GIoU 和 CIoU 相比传统 IoU 解决了什么问题？"}, {"role": "assistant", "content": "当两个边界框不相交时，传统 IoU 为 0 且无法提供梯度；GIoU 引入最小外接框解决了无重叠时的梯度问题，而 CIoU 进一步考虑了中心点距离和长宽比一致性，使回归更准确。"}]}
+{"messages": [{"role": "user", "content": "卷积神经网络（CNN）中的卷积层有什么作用？"}, {"role": "assistant", "content": "卷积层通过滑动卷积核在输入特征图上进行局部加权求和，能够自动提取图像的局部空间特征（如边缘、纹理和语义部件），并具有参数共享和平移不变性。"}]}
+{"messages": [{"role": "user", "content": "池化层（Pooling）在 CNN 中的作用是什么？"}, {"role": "assistant", "content": "池化层用于对特征图进行下采样，能够降低空间分辨率和计算量，扩大后续网络层的感受野，并增强特征对微小平移的鲁棒性。"}]}
+{"messages": [{"role": "user", "content": "ResNet 中的残差连接解决了什么问题？"}, {"role": "assistant", "content": "残差连接通过将输入直接跨层加到输出上，使网络学习残差映射，有效缓解了深层神经网络中的梯度消失和网络退化问题，使训练极深网络成为可能。"}]}
+{"messages": [{"role": "user", "content": "什么是 Batch Normalization？"}, {"role": "assistant", "content": "Batch Normalization 在训练时对每个小批量（mini-batch）的特征按通道进行均值和方差归一化，并引入可学习的缩放与偏移参数，从而加速收敛并稳定训练过程。"}]}
+{"messages": [{"role": "user", "content": "Layer Normalization 和 Batch Normalization 有什么区别？"}, {"role": "assistant", "content": "Batch Normalization 在批次维度上对每个特征通道做归一化，依赖 batch size；Layer Normalization 是在单个样本的所有特征维度上做归一化，不受 batch size 影响，更适合 Transformer 等序列模型。"}]}
+{"messages": [{"role": "user", "content": "什么是 Dropout？它的作用是什么？"}, {"role": "assistant", "content": "Dropout 是一种正则化技术，在训练过程中以一定概率随机将部分神经元的输出置零，从而减少神经元之间的共适应关系，有效防止模型过拟合。"}]}
+{"messages": [{"role": "user", "content": "什么是梯度消失和梯度爆炸？"}, {"role": "assistant", "content": "在深层网络反向传播中，梯度经多层链式求导连续相乘后，若数值趋近于零则导致浅层参数难以更新（梯度消失），若数值急剧增大则导致训练不稳定甚至溢出（梯度爆炸）。"}]}
+{"messages": [{"role": "user", "content": "深度学习中的过拟合是什么？如何缓解？"}, {"role": "assistant", "content": "过拟合是指模型在训练集上表现很好，但在未见过的测试集上泛化能力较差。常见缓解方法包括增加训练数据、使用数据增强、引入 Dropout 或权重衰减以及早停（Early Stopping）。"}]}
+{"messages": [{"role": "user", "content": "什么是学习率预热（Warmup）？"}, {"role": "assistant", "content": "学习率预热是指在训练初期使用较小的学习率并逐步线性或平滑增大到目标值，有助于避免模型在参数随机初始化阶段因梯度过大而导致训练震荡或发散。"}]}
+{"messages": [{"role": "user", "content": "AdamW 优化器相比 Adam 做了什么改进？"}, {"role": "assistant", "content": "AdamW 将权重衰减（Weight Decay）从自适应梯度更新中解耦出来，直接作用于模型参数，避免了 L2 正则化在 Adam 自适应学习率下失效的问题，提升了泛化性能。"}]}
+{"messages": [{"role": "user", "content": "什么是迁移学习？"}, {"role": "assistant", "content": "迁移学习是指将在大规模源任务（如 ImageNet）上预训练好的模型参数或特征表示迁移到目标任务中继续微调，从而在目标数据量有限时显著提升效果并加快收敛。"}]}
+{"messages": [{"role": "user", "content": "什么是知识蒸馏？"}, {"role": "assistant", "content": "知识蒸馏是一种模型压缩方法，通过让参数量较小的学生模型学习参数量较大的教师模型的输出分布或中间特征，从而在保持较低计算开销的同时获得接近教师模型的性能。"}]}
+{"messages": [{"role": "user", "content": "模型量化有什么作用？"}, {"role": "assistant", "content": "模型量化将神经网络中的高精度浮点数（如 FP32）转换为低比特表示（如 FP16、INT8），能够显著减少模型存储空间、降低显存占用并加快推理速度。"}]}
+{"messages": [{"role": "user", "content": "什么是模型剪枝？"}, {"role": "assistant", "content": "模型剪枝是通过移除神经网络中冗余或不重要的权重、通道或层来缩减模型规模的技术，旨在降低计算量与存储需求的同时尽量保持模型精度。"}]}
+{"messages": [{"role": "user", "content": "Transformer 中的 Multi-Head Attention 有什么作用？"}, {"role": "assistant", "content": "Multi-Head Attention 将输入投影到多个不同的子空间并行计算注意力，使模型能够同时从不同表示子空间捕获多种语义和位置关系，增强特征表达能力。"}]}
+{"messages": [{"role": "user", "content": "为什么 Transformer 需要位置编码（Positional Encoding）？"}, {"role": "assistant", "content": "Self-Attention 本身对输入序列的顺序不敏感，无法区分词元的先后位置，因此需要引入位置编码向模型注入序列中的绝对或相对位置信息。"}]}
+{"messages": [{"role": "user", "content": "什么是 ViT（Vision Transformer）？"}, {"role": "assistant", "content": "ViT 是将纯 Transformer 架构应用于图像任务的方法。它将输入图像切分为固定大小的图像块（Patch），经线性映射并加上位置编码后作为序列输入 Transformer 编码器进行特征提取。"}]}
+{"messages": [{"role": "user", "content": "Transformer 中的 Cross-Attention 通常用在什么场景？"}, {"role": "assistant", "content": "Cross-Attention 的 Query 来自一个序列，而 Key 和 Value 来自另一个序列，常用于编码器-解码器交互、多模态对齐以及 DETR 中目标查询与图像特征的交互等场景。"}]}
+{"messages": [{"role": "user", "content": "什么是 CLIP 模型？"}, {"role": "assistant", "content": "CLIP 是一种视觉-语言多模态预训练模型，通过在海量图文对上进行对比学习，将图像和文本映射到同一语义向量空间，从而具备强大的零样本图像分类与跨模态检索能力。"}]}
+{"messages": [{"role": "user", "content": "什么是微调（Fine-tuning）？"}, {"role": "assistant", "content": "微调是在已有预训练模型的基础上，使用特定下游任务的数据集继续训练模型参数的过程，使通用预训练模型能够适配具体业务场景的需求。"}]}
+{"messages": [{"role": "user", "content": "LoRA 的核心思想是什么？"}, {"role": "assistant", "content": "LoRA（Low-Rank Adaptation）通过冻结预训练模型的原始权重，并在线性层旁引入可训练的低秩分解矩阵来近似权重更新，从而大幅减少微调时的显存占用和可训练参数量。"}]}
+{"messages": [{"role": "user", "content": "什么是 SFT（监督微调）？"}, {"role": "assistant", "content": "SFT 是 Supervised Fine-Tuning 的缩写，指使用人工标注或高质量构造的指令-回复样本对大语言模型进行有监督训练，使模型学会遵循人类指令并按预期格式输出。"}]}
+{"messages": [{"role": "user", "content": "自动驾驶中的点云数据是什么？"}, {"role": "assistant", "content": "点云数据通常由激光雷达（LiDAR）采集，是三维空间中大量离散点的集合，每个点包含三维坐标（x, y, z）及反射强度等信息，能够精确反映周围环境的几何结构。"}]}
+{"messages": [{"role": "user", "content": "什么是 3D 目标检测？"}, {"role": "assistant", "content": "3D 目标检测是在三维空间中识别目标类别并预测其三维边界框（包含中心坐标、长宽高及朝向角）的任务，是自动驾驶感知系统的核心能力之一。"}]}
+{"messages": [{"role": "user", "content": "自动驾驶中为什么要进行多传感器融合？"}, {"role": "assistant", "content": "不同传感器各有优缺点，例如摄像头语义信息丰富但缺乏精确深度，激光雷达测距精准但受恶劣天气影响。多传感器融合能够实现优势互补，提升感知系统的准确性和鲁棒性。"}]}
+{"messages": [{"role": "user", "content": "什么是占用网络（Occupancy Network）？"}, {"role": "assistant", "content": "占用网络将自动驾驶车辆周围的三维空间划分为体素网格，并预测每个体素的占用状态和语义类别，能够有效感知不规则障碍物和长尾未知物体。"}]}
+{"messages": [{"role": "user", "content": "什么是 SLAM？"}, {"role": "assistant", "content": "SLAM 是 Simultaneous Localization and Mapping 的缩写，即同步定位与建图，指移动机器人或自动驾驶车辆在未知环境中运动时，实时估计自身位姿并构建环境地图的技术。"}]}
+{"messages": [{"role": "user", "content": "自动驾驶中的车道线检测主要解决什么问题？"}, {"role": "assistant", "content": "车道线检测用于从车载传感器数据中识别道路上的车道边界线位置与拓扑结构，为车辆的车道保持、变道规划和局部定位提供关键参考信息。"}]}
+{"messages": [{"role": "user", "content": "什么是端到端自动驾驶？"}, {"role": "assistant", "content": "端到端自动驾驶是指使用统一的神经网络直接将原始传感器输入映射为车辆的规划轨迹或控制指令，减少传统模块化方案中的信息损失和人工规则耦合。"}]}
+{"messages": [{"role": "user", "content": "什么是混合精度训练（Mixed Precision Training）？"}, {"role": "assistant", "content": "混合精度训练在训练过程中同时使用半精度（如 FP16/BF16）和单精度（FP32）浮点数进行计算与参数存储，既能显著降低显存占用并加快训练速度，又能保持模型收敛精度。"}]}
+{"messages": [{"role": "user", "content": "深度学习中的损失函数（Loss Function）起什么作用？"}, {"role": "assistant", "content": "损失函数用于量化模型预测结果与真实标签之间的差异，是训练过程中反向传播计算梯度和指导模型参数优化的核心依据。"}]}
