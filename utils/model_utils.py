@@ -18,8 +18,11 @@ CHATML_TEMPLATE = (
 )
 
 GRPO_SYSTEM_PROMPT = (
-    "请先在 <think>...</think> 中写出简洁的逐步推理过程，"
-    "最后在 <answer>...</answer> 中只给出最终数字答案。"
+    "请先在 <think>...</think> 中写出极简计算步骤（不超过 3 步），"
+    "最后在 <answer>...</answer> 中只输出最终数字。\n"
+    "示例：\n"
+    "<think>3×4=12，5+12=17</think>\n"
+    "<answer>17</answer>"
 )
 
 
