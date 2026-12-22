@@ -29,9 +29,25 @@ def extract_xml_answer(text: str) -> str:
 
 
 def format_reward(completions, **kwargs) -> list[float]:
-    """规则奖励 1：检查是否严格遵守 <think>...</think><answer>...</answer> 格式（满足得 0.5 分）。"""
-    pattern = re.compile(r"^\s*<think>.*?</think>\s*<answer>.*?</answer>\s*$", flags=re.DOTALL)
-    return [0.5 if pattern.match(get_completion_text(c)) else 0.0 for c in completions]
+    """
+    规则奖励 1（渐进式格式奖励，最高 0.5 分）：
+    - 包含 <think>...</think>：+0.2
+    - 包含 <answer>...</answer>：+0.2
+    - 严格满足 <think>...</think><answer>...</answer> 无多余前后缀：+0.1
+    """
+    strict_pattern = re.compile(r"^\s*<think>.*?</think>\s*<answer>.*?</answer>\s*$", flags=re.DOTALL)
+    rewards = []
+    for c in completions:
+        text = get_completion_text(c)
+        score = 0.0
+        if re.search(r"<think>.*?</think>", text, flags=re.DOTALL):
+            score += 0.2
+        if re.search(r"<answer>.*?</answer>", text, flags=re.DOTALL):
+            score += 0.2
+        if strict_pattern.match(text):
+            score += 0.1
+        rewards.append(round(score, 2))
+    return rewards
 
 
 def accuracy_reward(completions, answer, **kwargs) -> list[float]:
@@ -52,8 +68,8 @@ def main():
     parser.add_argument("--output_dir", type=str, default="./output/qwen3-0.6b-grpo-lora")
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--batch_size", type=int, default=2)
-    parser.add_argument("--num_generations", type=int, default=4, help="每道题组内采样条数（Colab T4 建议 4）")
-    parser.add_argument("--max_completion_length", type=int, default=256)
+    parser.add_argument("--num_generations", type=int, default=4, help="每道题组内采样条数（Colab T4 建议 4 或 8）")
+    parser.add_argument("--max_completion_length", type=int, default=384)
     parser.add_argument("--beta", type=float, default=0.04, help="KL 散度约束系数")
     args = parser.parse_args()
 
@@ -63,6 +79,18 @@ def main():
     tokenizer.padding_side = "left"
     model = load_policy_model(args.base_model, args.sft_model, dtype=torch.float32)
 
+    # 同步停止符到 generation_config，防止 generate() 忽略 <|im_end|> 一直续写到截断上限
+    eos_ids = list({
+        tok_id for tok_id in [
+            tokenizer.eos_token_id,
+            tokenizer.convert_tokens_to_ids("<|im_end|>"),
+            tokenizer.pad_token_id,
+        ]
+        if tok_id is not None
+    })
+    model.generation_config.eos_token_id = eos_ids
+    model.generation_config.pad_token_id = tokenizer.pad_token_id
+
     config = GRPOConfig(
         output_dir=args.output_dir,
         num_train_epochs=args.epochs,
@@ -70,6 +98,7 @@ def main():
         gradient_accumulation_steps=4,
         num_generations=args.num_generations,
         max_completion_length=args.max_completion_length,
+        generation_kwargs={"eos_token_id": eos_ids},
         learning_rate=2e-5,
         warmup_steps=0.05,
         lr_scheduler_type="cosine",
